@@ -1,0 +1,1464 @@
+/* ===== GLOBAL STYLES (Applied to all components) ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background: #d2d2d3;
+  min-height: 100vh;
+}
+
+/* Focus styles for accessibility - All components */
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid #4f46e5;
+  outline-offset: 2px;
+}
+
+/* Loading state styles - All components */
+button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* Animation for better UX - All components */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===== MAIN CONTAINER STYLES (Used in multiple components) ===== */
+.MainContainer {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ===== NAVBAR STYLES (Used in Login, Register, Questions, Dashboard, AddQuestion, QuestionDetail) ===== */
+.MainContainer .Navbar {
+  width: 100%;
+  display: flex;
+  height: 7rem;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background: #bcbcbd;
+  backdrop-filter: blur(10px);
+  border-radius: 5px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  margin-bottom: 2rem;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.Navbar .links {
+  display: flex;
+  gap: 2rem;
+}
+
+.Navbar h3 {
+  color: #4f46e5;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.Navbar h3:hover {
+  color: #3730a3;
+}
+
+.Navbar h1 {
+  font-size: 2rem;
+  font-weight: bold;
+  color: rgb(247, 105, 105);
+  margin-bottom: 2rem;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* ===== FORM STYLES (Used in Login, Register, AddQuestion) ===== */
+.FormContainer {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 2.5rem;
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(10px);
+  width: 100%;
+  max-width: 450px;
+  margin-bottom: 3rem;
+  animation: fadeIn 0.6s ease-out;
+}
+
+.FormContainer form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.FormContainer h1 {
+  text-align: center;
+  font-size: 2rem;
+}
+
+.FormContainer label {
+  display: block;
+  color: #374151;
+  font-weight: 500;
+}
+
+.FormContainer input {
+  width: 100%;
+  padding: 1rem;
+  border: 2px solid #e5e7eb;
+  border-radius: 10px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  background: white;
+}
+
+.FormContainer input:focus {
+  outline: none;
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+}
+
+.FormContainer input::placeholder {
+  color: #9ca3af;
+}
+
+/* Password Field Styles - Register component */
+.pw {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.pw input {
+  padding-right: 120px;
+}
+
+.pw button {
+  position: absolute;
+  right: 8px;
+  padding: 0.5rem 0.75rem;
+  background: #f3f4f6;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  color: #4f46e5;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.pw button:hover {
+  background: #e5e7eb;
+}
+
+/* Have Account Styles - Register component */
+.haveacc {
+  text-align: center;
+  margin: 1rem 0;
+}
+
+.haveacc p {
+  color: #6b7280;
+}
+
+.haveacc a {
+  color: #4f46e5;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.haveacc a:hover {
+  color: #3730a3;
+  text-decoration: underline;
+}
+
+/* Button Styles - All form components */
+.FormContainer button[type="submit"] {
+  background: #4f46e5;
+  color: white;
+  padding: 1rem 2rem;
+  border: none;
+  border-radius: 10px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.FormContainer button[type="submit"]:hover:not(:disabled) {
+  background: #3730a3;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(79, 70, 229, 0.3);
+}
+
+.FormContainer button[type="submit"]:disabled {
+  background: #9ca3af;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ===== LOGIN COMPONENT SPECIFIC STYLES ===== */
+.Login-container {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.Login-container .Navbar {
+  margin-top: -6%;
+  margin-bottom: 2rem;
+  width: 100vw;
+  height:7rem;
+}
+
+
+.Login-container form {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 2.5rem;
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(10px);
+  width: 100%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  animation: fadeIn 0.6s ease-out;
+}
+
+.Login-container h1 {
+  text-align: center;
+  font-size: 2rem;
+}
+
+.Login-container label {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: #374151;
+  font-weight: 500;
+}
+
+.Login-container input {
+  width: 100%;
+  padding: 1rem;
+  border: 2px solid #e5e7eb;
+  border-radius: 10px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  background: white;
+  margin-bottom: 1rem;
+}
+
+.Login-container input:focus {
+  outline: none;
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+}
+
+.Login-container button[type="submit"] {
+  background: #4f46e5;
+  color: white;
+  padding: 1rem 2rem;
+  border: none;
+  border-radius: 10px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  width: 100%;
+}
+
+.Login-container button[type="submit"]:hover:not(:disabled) {
+  background: #3730a3;
+  transform: translateY(-2px);
+}
+
+.Login-container button[type="submit"]:disabled {
+  background: #9ca3af;
+  cursor: not-allowed;
+}
+
+.Login-container button[type="button"] {
+  background: #f3f4f6;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  color: #4f46e5;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  margin-left: 0.5rem;
+}
+
+.Login-container button[type="button"]:hover {
+  background: #e5e7eb;
+}
+
+.Login-container>form>div:last-child {
+  text-align: center;
+  margin-top: 1rem;
+}
+
+.Login-container>form>div:last-child p {
+  color: #6b7280;
+}
+
+.Login-container>form>div:last-child a {
+  color: #4f46e5;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.Login-container>form>div:last-child a:hover {
+  text-decoration: underline;
+}
+
+/* ===== ERROR AND SUCCESS MESSAGES (Used in Login, Register, AddQuestion) ===== */
+.error {
+  background: #fee2e2;
+  color: #dc2626;
+  padding: 1rem;
+  border-radius: 10px;
+  border: 1px solid #fecaca;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.success {
+  background: #d1fae5;
+  color: #065f46;
+  padding: 1rem;
+  border-radius: 10px;
+  border: 1px solid #a7f3d0;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.error-message {
+  background: #fef2f2;
+  color: #dc2626;
+  padding: 1rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  border-left: 4px solid #dc2626;
+}
+
+.success-message {
+  background: #f0fdf4;
+  color: #166534;
+  padding: 1rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  border-left: 4px solid #22c55e;
+}
+
+/* ===== LOGOUT COMPONENT STYLES ===== */
+.Logout-button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+  padding: 0;
+  margin: 0;
+}
+
+.Logout-button:hover {
+  opacity: 0.8;
+}
+
+.logout-container {
+  text-align: center;
+  padding: 2rem;
+}
+
+/* ===== QUESTIONS COMPONENT STYLES ===== */
+/* Questions List Styles */
+.questions-content {
+  padding: 2rem;
+  width: 80%;
+  display: flex;
+  flex-direction: column;
+}
+
+question-edit-form {
+  padding: 15px;
+  background-color: #f9f9f9;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+/* Styles for the title input in the edit form */
+.edit-input {
+  width: 100%;
+  padding: 8px;
+  margin-bottom: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 16px;
+  box-sizing: border-box;
+}
+
+/* Styles for the content textarea in the edit form */
+.edit-textarea {
+  width: 100%;
+  padding: 8px;
+  margin-bottom: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 14px;
+  box-sizing: border-box;
+  resize: vertical;
+  min-height: 100px;
+}
+
+/* Styles for the actions container in the edit form */
+.edit-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+/* Styles for the save button in the edit form */
+.save-btn {
+  padding: 8px 16px;
+  background-color: #4CAF50;
+  /* Green */
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.save-btn:hover {
+  background-color: #45a049;
+}
+
+/* Styles for the cancel button in the edit form */
+.cancel-btn {
+  padding: 8px 16px;
+  background-color: #f44336;
+  /* Red */
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.cancel-btn:hover {
+  background-color: #da190b;
+}
+
+.question-card-container {
+  background: white;
+  padding: 1.5rem;
+  margin: 1rem 0;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.question-card-wrapper {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 15px;
+  background-color: #ffffff;
+}
+
+.question-link {
+  text-decoration: none;
+  color: inherit;
+}
+
+.question-card h3 {
+  color: #1f2937;
+  margin-bottom: 0.5rem;
+  font-size: 1.25rem;
+}
+
+.question-preview {
+  color: #6b7280;
+  margin-bottom: 1rem;
+  line-height: 1.5;
+}
+
+.question-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  color: #6b7280;
+  font-size: 0.9rem;
+  margin-bottom: 0.5rem;
+}
+
+.question-meta span:not(.conversation-ended-badge) {
+  display: inline-flex;
+  align-items: center;
+}
+
+.question-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-left: auto;
+}
+
+.edit-btn,
+.delete-btn {
+  padding: 0.4rem 0.8rem;
+  border: none;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.edit-btn {
+  background: #3b82f6;
+  color: white;
+}
+
+.edit-btn:hover {
+  background: #2563eb;
+  transform: translateY(-1px);
+}
+
+.delete-btn {
+  background: #dc2626;
+  color: white;
+}
+
+.delete-btn:hover:not(:disabled) {
+  background: #b91c1c;
+  transform: translateY(-1px);
+}
+
+.delete-btn:disabled {
+  background: #9ca3af;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.conversation-ended-badge {
+  background: #fef2f2;
+  color: #dc2626;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  margin-left: 0.5rem;
+}
+
+/* Make sure the question meta and actions are on the same line */
+.question-meta-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .question-meta-container {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .question-actions {
+    margin-left: 0;
+    align-self: flex-end;
+  }
+
+  .questions-content {
+    width: 95%;
+    padding: 1rem;
+  }
+}
+
+.no-questions {
+  text-align: center;
+  padding: 1.5rem;
+  border-radius: 12px;
+}
+
+.ask-first-btn {
+  background: #3b82f6;
+  color: white;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.ask-first-btn:hover {
+  background: #2563eb;
+}
+
+.add-question-container {
+  margin-top: 30px;
+  text-align: center;
+}
+
+.ask-question-btn {
+  display: inline-block;
+  padding: 10px 20px;
+  background-color: #28a745;
+  color: white;
+  text-decoration: none;
+  border-radius: 4px;
+  font-weight: bold;
+}
+
+.ask-question-btn:hover {
+  background-color: #218838;
+}
+
+.welcome-message {
+  margin-bottom: 1.5rem;
+}
+
+.admin-badge {
+  background-color: #6f42c1;
+  color: white;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  margin-left: 8px;
+}
+
+/* ===== QUESTION DETAIL COMPONENT STYLES ===== */
+.question-detail-container {
+  width: 60vw;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.back-button {
+  background: #6b7280;
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  margin-bottom: 1rem;
+}
+
+.back-button:hover {
+  background: #4b5563;
+}
+
+.question-header {
+  margin-bottom: 2rem;
+}
+
+.question-header h1 {
+  font-size: 2rem;
+  color: #1f2937;
+  margin-bottom: 0.5rem;
+}
+
+.question-meta {
+  color: #6b7280;
+  font-size: 0.9rem;
+}
+
+.conversation-ended {
+  color: #dc2626;
+  font-weight: 500;
+}
+
+.question-content {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 8px;
+  margin-bottom: 2rem;
+  line-height: 1.6;
+}
+
+.admin-actions {
+  margin-bottom: 2rem;
+}
+
+.end-conversation-btn {
+  background: #dc2626;
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.end-conversation-btn:hover {
+  background: #b91c1c;
+}
+
+/* Answers Section */
+.answers-section {
+  margin-bottom: 2rem;
+}
+
+.answers-section h2 {
+  margin-bottom: 1rem;
+  color: #1f2937;
+}
+
+.answer-card {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+  border-left: 4px solid #3b82f6;
+}
+
+.answer-content {
+  margin-bottom: 1rem;
+  line-height: 1.6;
+}
+
+.answer-meta {
+  color: #6b7280;
+  font-size: 0.9rem;
+  margin-bottom: 0.5rem;
+}
+
+.answer-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.no-answers {
+  text-align: center;
+  color: #6b7280;
+  font-style: italic;
+  padding: 2rem;
+}
+
+/* Answer Form */
+.answer-form {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 8px;
+  margin-bottom: 2rem;
+}
+
+.answer-form h3 {
+  margin-bottom: 1rem;
+  color: #1f2937;
+}
+
+.answer-form textarea {
+  width: 100%;
+  padding: 1rem;
+  border: 2px solid #e5e7eb;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 1rem;
+  resize: vertical;
+  margin-bottom: 1rem;
+}
+
+.answer-form textarea:focus {
+  outline: none;
+  border-color: #3b82f6;
+}
+
+.submit-answer-btn {
+  background: #3b82f6;
+  color: white;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.submit-answer-btn:hover {
+  background: #2563eb;
+}
+
+.conversation-ended-message {
+  background: #fef2f2;
+  color: #dc2626;
+  padding: 1rem;
+  border-radius: 8px;
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.login-prompt {
+  text-align: center;
+  padding: 2rem;
+  color: #6b7280;
+}
+
+.login-prompt a {
+  color: #3b82f6;
+  text-decoration: none;
+}
+
+.login-prompt a:hover {
+  text-decoration: underline;
+}
+
+/* ===== ADD QUESTION COMPONENT STYLES ===== */
+.add-question-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.add-question-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.add-question-header h1 {
+  font-size: 2.5rem;
+  color: #1f2937;
+  margin-bottom: 0.5rem;
+}
+
+.add-question-header p {
+  color: #6b7280;
+  font-size: 1.1rem;
+}
+
+.add-question-form {
+  background: white;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  margin-bottom: 2rem;
+}
+
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.form-group label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: #374151;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 1rem;
+  border: 2px solid #e5e7eb;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-family: inherit;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #3b82f6;
+}
+
+.character-count {
+  display: block;
+  text-align: right;
+  font-size: 0.9rem;
+  color: #6b7280;
+  margin-top: 0.25rem;
+}
+
+.form-actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: flex-end;
+  margin-top: 2rem;
+}
+
+.cancel-btn {
+  background: #6b7280;
+  color: white;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.cancel-btn:hover {
+  background: #4b5563;
+}
+
+.submit-btn {
+  background: #3b82f6;
+  color: white;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.submit-btn:hover:not(:disabled) {
+  background: #2563eb;
+}
+
+.submit-btn:disabled {
+  background: #9ca3af;
+  cursor: not-allowed;
+}
+
+.auth-required {
+  text-align: center;
+  padding: 3rem;
+  background: white;
+  border-radius: 12px;
+  margin: 2rem auto;
+  max-width: 500px;
+}
+
+.auth-required h2 {
+  color: #374151;
+  margin-bottom: 1rem;
+}
+
+.auth-required a {
+  color: #3b82f6;
+  text-decoration: none;
+}
+
+.auth-required a:hover {
+  text-decoration: underline;
+}
+
+/* ===== DASHBOARD COMPONENT STYLES ===== */
+.dashboard-content {
+  padding: 2rem;
+  width: 80%;
+}
+
+.user-profile-section {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 8px;
+  /* margin-bottom: 2rem; */
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.profile-details p {
+  margin-bottom: 0.5rem;
+}
+
+/* In your global CSS or Dashboard-specific file */
+.user-questions-section, .user-answers-section {
+  padding:  2rem;
+  border-radius: 8px;
+  width:80vw;
+  border-radius: 5%;
+}
+
+.questions-list, .answers-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding:1%;
+}
+
+.question-item, .answer-item {
+  padding: 1rem;
+  border: 1px solid #eee;
+  border-radius: 4px;
+  background: #f9f9f9;
+}
+
+.question-item h4 {
+  margin: 0 0 0.5rem 0;
+  color: #333;
+}
+
+.error {
+  color: red;
+  font-style: italic;
+}
+
+.success {
+  color: green;
+}
+
+
+/* ===== RESPONSIVE DESIGN (All components) ===== */
+@media (max-width: 768px) {
+  .MainContainer {
+    padding: 1rem;
+  }
+
+  .Navbar {
+    padding: 1rem;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .Navbar.Title {
+    font-size: 2rem;
+  }
+
+  .FormContainer {
+    padding: 1.5rem;
+    margin: 0 1rem;
+  }
+
+  .Login-container {
+    padding: 1rem;
+  }
+
+  .Login-container form {
+    padding: 1.5rem;
+    margin: 0 1rem;
+  }
+
+  .questions-content {
+    width: 95%;
+    padding: 1rem;
+  }
+
+  .question-detail-container {
+    width: 90vw;
+    padding: 1rem;
+  }
+
+  .question-meta-container {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .question-actions {
+    margin-left: 0;
+    align-self: flex-end;
+  }
+}
+
+@media (max-width: 480px) {
+  .Navbar.Title {
+    font-size: 1.75rem;
+  }
+
+  .FormContainer {
+    padding: 1rem;
+  }
+
+  .Login-container h1 {
+    font-size: 2rem;
+  }
+
+  .Login-container form {
+    padding: 1rem;
+  }
+
+  .pw button {
+    position: static;
+    margin-top: 0.5rem;
+    width: 100%;
+  }
+
+  .pw input {
+    padding-right: 1rem;
+  }
+
+  .add-question-header h1 {
+    font-size: 2rem;
+  }
+
+  .form-actions {
+    flex-direction: column;
+  }
+
+  .cancel-btn,
+  .submit-btn {
+    width: 100%;
+  }
+}
+
+/* css for adminapproval approvalreq userlist*/
+
+.logout {
+  color: #dc3545;
+}
+
+.logout:hover {
+  color: #a71d2a;
+}
+
+.Navbar {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #bcbcbd;
+
+}
+
+.Navbar.title {
+  padding: 2rem;
+}
+
+.navigate {
+  display: flex;
+  flex-direction: row;
+  padding: 1%;
+  gap: 5%;
+
+}
+
+
+/* Content */
+.content {
+  padding: 20px;
+}
+
+.section-title {
+  font-size: 28px;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 20px;
+}
+
+.user-grid {
+  display: flex;
+  gap: 15px;
+  width: 100%;
+  justify-content: space-evenly;
+  flex-wrap: wrap;
+  padding: 1%;
+
+}
+
+.user-card {
+  background-color: #fff;
+  padding: 15px;
+  width: 30%;
+  border-radius: 5px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  transition: box-shadow 0.3s;
+}
+
+.user-card:hover {
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.15);
+}
+
+.user-id {
+  font-size: 16px;
+  font-weight: 500;
+  color: #444;
+}
+
+.user-info {
+  font-size: 14px;
+  color: #666;
+  margin: 5px 0;
+}
+
+.no-data {
+  font-size: 16px;
+  color: #666;
+  text-align: center;
+}
+
+.approve-btn {
+  background-color: #28a745;
+  color: #fff;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.approve-btn:hover {
+  background-color: #218838;
+}
+
+/* Loading and Error */
+.loading,
+.error {
+  text-align: center;
+  font-size: 16px;
+  color: #666;
+  padding: 20px;
+}
+
+.error {
+  color: #dc3545;
+}
+
+/* Request Approval Form */
+.request-approval-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.request-approval-box {
+  background-color: #fff;
+  padding: 20px;
+  border-radius: 5px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  width: 400px;
+}
+
+.request-title {
+  font-size: 22px;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 15px;
+}
+
+.error-message {
+  color: #dc3545;
+  margin-bottom: 15px;
+}
+
+.request-textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  margin-bottom: 15px;
+  resize: vertical;
+}
+
+.submit-btn {
+  background-color: #007bff;
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+  width: 100%;
+  transition: background-color 0.3s;
+}
+
+.submit-btn:hover {
+  background-color: #0056b3;
+}
+
+/*Add user model styles*/
+
+/* Modal Styles */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background: white;
+  padding: 2rem;
+  border-radius: 8px;
+  width: 400px;
+  max-width: 90%;
+}
+
+.modal-content h2 {
+  margin-bottom: 1rem;
+}
+
+.form-group {
+  margin-bottom: 1rem;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: bold;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.modal-buttons {
+  display: flex;
+  gap: 1rem;
+  justify-content: flex-end;
+  margin-top: 1rem;
+}
+
+.modal-buttons button {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.modal-buttons button:first-child {
+  background: #6c757d;
+  color: white;
+}
+
+.modal-buttons button:last-child {
+  background: #007bff;
+  color: white;
+}
+
+.modal-buttons button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.error-message {
+  color: #dc3545;
+  margin-bottom: 1rem;
+  padding: 0.5rem;
+  background: #f8d7da;
+  border: 1px solid #f5c6cb;
+  border-radius: 4px;
+}
+
+/* Section Header */
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.add-user-btn {
+  background: #28a745;
+  color: white;
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.add-user-btn:hover {
+  background: #218838;
+}
+
+/* User Actions */
+.user-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid #eee;
+}
+
+.edit-btn {
+  background: #ffc107;
+  color: #000;
+  padding: 0.3rem 0.8rem;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.edit-btn:hover {
+  background: #e0a800;
+}
+
+.delete-btn {
+  background: #dc3545;
+  color: white;
+  padding: 0.3rem 0.8rem;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.delete-btn:hover {
+  background: #c82333;
+}
+
+/* User Card */
+.user-card {
+  border: 1px solid #ddd;
+  padding: 1rem;
+  border-radius: 8px;
+  background: white;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.user-info {
+  margin: 0.5rem 0;
+  color: #555;
+}
+
+/* Modal Select */
+.form-group select {
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  background: white;
+}
+
+/* Checkbox styling */
+.form-group label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: normal;
+}
+
+.form-group input[type="checkbox"] {
+  width: auto;
+  margin: 0;
+}
+
+.top {
+  display: flex;
+  flex-direction: row;
+  align-items: start;
+  justify-content: space-between;
+  padding: 1%;
+}
+
+.pending-indicator {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background-color: #ff4444;
+  /* Red dot for pending */
+  border-radius: 50%;
+  position: absolute;
+  top: -2px;
+  right: -8px;
+}
